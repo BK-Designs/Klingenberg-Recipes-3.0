@@ -1,0 +1,18 @@
+{
+  "name": "klingenberg-recipes",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "seed": "node --env-file=.env.local scripts/seed.mjs",
+    "migrate-images": "node --env-file=.env.local scripts/migrate-images.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^6.10.0",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

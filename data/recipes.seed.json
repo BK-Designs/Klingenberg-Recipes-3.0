@@ -1,0 +1,68 @@
+[
+  {
+    "title": "Alfredo Sauce",
+    "category": "Pasta and Rice",
+    "tag": "",
+    "cookTime": "2 min prep + 8 min cook",
+    "servings": "",
+    "ingredients": ["3 tablespoons butter", "1 cup heavy cream, or half and half for a lighter sauce", "4 cloves garlic, minced", "1 ½ cups freshly grated Parmesan cheese, the refrigerated kind!", "Salt and freshly cracked pepper, to taste", "(optional) Add some freshly grated nutmeg for a touch of warmth"],
+    "directions": ["Melt butter in a medium saucepan over medium-low to medium heat. Add cream and bring to a simmer (lightly bubbling, not a full boil). Cook, whisking often, for 5 minutes until it starts to thicken slightly.", "Then add garlic, cook for 1 minute more. Add the cheese slowly (in two to three batches) and whisk constantly until melted. Add salt and pepper, to taste.", "If your sauce becomes too thick, thin it out with a little extra cream or pasta water. Toss in your favorite pasta and dinner is served!"],
+    "sourceUrl": "https://thenovicechefblog.com/wprm_print/homemade-alfredo-sauce-recipe",
+    "image": "Homemade-Alfredo-Sauce.jpeg"
+  },
+  {
+    "title": "Almond Chicken",
+    "category": "Poultry",
+    "tag": "",
+    "cookTime": "20 minutes",
+    "servings": "",
+    "ingredients": ["# Sauce", "1/2c low sodium chicken broth", "2T Hoisin Sauce", "1t brown sugar", "2T soy sauce", "1t toasted sesame oil", "2t cornstarch", "# Stir Fry", "2T avocado oil for cooking", "2 c veggies of choice", "1 small onion (diced)", "1t grated ginger", "1t minced garlic", "salt & pepper to taste", "2 large boneless chicken breasts cut into 1/2 in chunks", "1/4c sliced, toasted almonds"],
+    "directions": ["Combine all the ingredients for the sauce in a small bowl and set aside.", "Heat oil in large skillet and saute onions until translucent.", "Add the veggies and cook until crisp tender, about 7-10 minutes.", "Add garlic and ginger and cook for 2 minutes.", "Remove veggies from pan and set aside.", "Put 2T oil in pan and saute the chicken for 7-10 minutes until golden and cooked through.", "Add the veggies and cook for 2 minutes.", "Pour the sauce over the veggies and cook until thickened.", "Add the almonds and cook for 2 minutes. Serve over rice or rice noodles."],
+    "sourceUrl": "",
+    "image": ""
+  },
+  {
+    "title": "Baked Oatmeal",
+    "category": "Breakfast",
+    "tag": "Oatmeal",
+    "cookTime": "30-35min",
+    "servings": "8x2 dish",
+    "ingredients": ["½ cup oil", "2 eggs, beaten", "1 cup sugar", "3 ½ cups oatmeal", "2 tsp. baking powder", "1 tsp. salt", "1 cup milk"],
+    "directions": ["Combine first 3 ingredients.", "Add the next four ingredients and pour into an 8x2 round baking dish.", "Bake at 350 for 30-35 minutes."],
+    "sourceUrl": "",
+    "image": "BakedOatmeal.jpg"
+  },
+  {
+    "title": "Basil Pesto",
+    "category": "Pasta and Rice",
+    "tag": "",
+    "cookTime": "10 minutes",
+    "servings": "",
+    "ingredients": ["2 cups fresh basil leaves, tightly packed", "3/4 cup shredded parmesan cheese", "1/2 cup extra virgin olive oil", "1/2 cup pine nuts", "2 garlic cloves, (large)", "1/4 cup lemon juice, (juice of 2 small lemons)", "1/2 tsp salt, or to taste", "1/4 tsp black pepper"],
+    "directions": ["Wash and dry the basil leaves. A salad spinner makes this easier.", "Place basil into a food processor. Add parmesan cheese, nuts, garlic cloves, lemon juice, olive oil, salt, and pepper. Process until smooth.", "Season with more salt to taste if desired."],
+    "sourceUrl": "https://natashaskitchen.com/basil-pesto-recipe/#recipe",
+    "image": "Basil-Pesto.jpeg"
+  },
+  {
+    "title": "Cacio e Pepe",
+    "category": "Pasta and Rice",
+    "tag": "",
+    "cookTime": "5 minutes",
+    "servings": "4 servings",
+    "ingredients": ["400g bucatini/spaghetti/tonnarelli (16 oz)", "4 tsp black peppercorns, ground", "100g finely grated pecorino and/or parmesan (75g pecorino to 25g parmesan)"],
+    "directions": ["Cook the pasta for 2 minutes short of the standard directions. Toast the fresh black pepper in a saucepan with no oil, then add 2 big spoons of pasta water.", "Drain the pasta, keeping about 400ml of the starchy water. Add the pasta and half of the water to the saucepan. Mix. Sprinkle over the cheese without stirring and let the heat melt it for about 30 seconds, then stir it all together. Add a touch more water if needed. You're aiming for a glossy smooth sauce.", "Serve in bowls with another twist of black pepper."],
+    "sourceUrl": "https://eataliancooks.com/cacio-e-pepe-recipe/",
+    "image": "Cacio-e-pepe.jpg"
+  },
+  {
+    "title": "Chocolate Chip Cookies",
+    "category": "Desserts",
+    "tag": "Cookie",
+    "cookTime": "11min",
+    "servings": "2 baking sheets",
+    "ingredients": ["1 cup butter, softened", "3/4 cup packed light brown sugar", "3/4 cup white sugar", "2 eggs", "1 teaspoon vanilla extract", "2 1/4 cups all purpose flour", "1 teaspoon baking soda", "1 teaspoon salt", "1 cup chopped walnuts", "2 cups semisweet chocolate chips"],
+    "directions": ["Preheat the oven to 375 degrees F.", "In a large bowl, cream together the butter, brown sugar, and white sugar until smooth. Beat in eggs one at a time, then stir in vanilla.", "Combine the flour, baking soda, and salt; stir into the creamed mixture until just blended. Mix in the chocolate chips and walnuts.", "Drop by heaping spoonfuls onto ungreased baking sheets. Bake 9-11 minutes.", "Cool on the baking sheet for 5 minutes before moving to a wire rack."],
+    "sourceUrl": "",
+    "image": ""
+  }
+]
