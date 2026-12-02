@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackIcon } from "@/components/Icons";
+import { fractions } from "@/lib/fractions";
 import { getRecipe, imageUrl } from "@/lib/recipes";
 
 export async function generateMetadata({ params }) {
@@ -8,40 +9,47 @@ export async function generateMetadata({ params }) {
   return { title: r ? `${r.title} | Klingenberg Recipes` : "Recipe not found" };
 }
 
-// Lines starting with "#" are sub-headings (e.g. "# Sauce")
+// A line starting with "#" is a section heading (e.g. "# Sauce"); everything after it belongs to that section.
 const isHeading = (line) => line.startsWith("#");
-const headingText = (line) => line.replace(/^#+\s*/, "");
+
+function toSections(lines) {
+  const out = [{ heading: null, items: [] }];
+  for (const line of lines) {
+    if (isHeading(line)) out.push({ heading: line.replace(/^#+\s*/, ""), items: [] });
+    else out.at(-1).items.push(line);
+  }
+  return out.filter((s) => s.heading || s.items.length);
+}
 
 function Ingredients({ items }) {
-  return (
-    <ul className="ingredients">
-      {items.map((line, i) =>
-        isHeading(line) ? (
-          <li key={i} className="sub">{headingText(line)}</li>
-        ) : (
-          <li key={i}><span className="dash" aria-hidden="true" />{line}</li>
-        )
+  return toSections(items).map((s, i) => (
+    <div key={i} className="section">
+      {s.heading && <h3 className="section-title">{s.heading}</h3>}
+      {s.items.length > 0 && (
+        <ul className="ingredients">
+          {s.items.map((line, j) => (
+            <li key={j}><span className="dash" aria-hidden="true" />{fractions(line)}</li>
+          ))}
+        </ul>
       )}
-    </ul>
-  );
+    </div>
+  ));
 }
 
 function Steps({ items }) {
-  let n = 0;
-  return (
-    <div className="steps">
-      {items.map((line, i) =>
-        isHeading(line) ? (
-          <h3 key={i} className="sub">{headingText(line)}</h3>
-        ) : (
-          <div key={i} className="step">
-            <span className="num" aria-hidden="true">{String(++n).padStart(2, "0")}</span>
-            <p>{line}</p>
+  return toSections(items).map((s, i) => (
+    <div key={i} className="section">
+      {s.heading && <h3 className="section-title">{s.heading}</h3>}
+      <div className="steps">
+        {s.items.map((line, j) => (
+          <div key={j} className="step">
+            <span className="num" aria-hidden="true">{String(j + 1).padStart(2, "0")}</span>
+            <p>{fractions(line)}</p>
           </div>
-        )
-      )}
+        ))}
+      </div>
     </div>
-  );
+  ));
 }
 
 export default async function RecipePage({ params }) {
@@ -65,7 +73,7 @@ export default async function RecipePage({ params }) {
         {facts.length > 0 && (
           <dl className="facts">
             {facts.map(([k, v]) => (
-              <div key={k}><dt>{k}</dt><dd>{v}</dd></div>
+              <div key={k}><dt>{k}</dt><dd>{fractions(v)}</dd></div>
             ))}
           </dl>
         )}
