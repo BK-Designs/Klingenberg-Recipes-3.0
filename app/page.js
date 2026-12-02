@@ -32,7 +32,7 @@ export default async function Home({ searchParams }) {
   };
 
   return (
-    <div className="page">
+    <div className="page has-index">
       <section className="page-head">
         <h1 className="headline-lg">{category || "All recipes"}</h1>
         <p className="muted">
@@ -54,42 +54,46 @@ export default async function Home({ searchParams }) {
         ))}
       </div>
 
-      <nav className="az" aria-label="Jump to letter">
-        {LETTERS.map((l) =>
-          groups[l] ? <a key={l} href={`#${l}`}>{l}</a> : <span key={l} aria-hidden="true">{l}</span>
+      <div className="with-index">
+        <nav className="az" aria-label="Jump to letter">
+          {LETTERS.map((l) =>
+            groups[l] ? <a key={l} href={`#${l}`}>{l}</a> : <span key={l} aria-hidden="true">{l}</span>
+          )}
+        </nav>
+
+        <div className="list">
+        {recipes.length === 0 && (
+          <p className="empty">
+            {q || category
+              ? "No recipes match. Try a different word or clear the category."
+              : "No recipes yet. Add your first recipe, or run npm run seed."}
+          </p>
         )}
-      </nav>
 
-      {recipes.length === 0 && (
-        <p className="empty">
-          {q || category
-            ? "No recipes match. Try a different word or clear the category."
-            : "No recipes yet. Add your first recipe, or run npm run seed."}
-        </p>
-      )}
-
-      {[...LETTERS, "#"].filter((l) => groups[l]).map((l) => (
-        <section key={l} id={l} className="letter-group">
-          <h2 className="letter">{l}</h2>
-          <ul className="rows">
-            {groups[l].map((r) => (
-              <li key={r._id}>
-                <Link href={`/recipes/${r._id}`} className="row">
-                  <Thumb recipe={r} />
-                  <div className="row-body">
-                    <h3 className="headline-md">{r.title}</h3>
-                    <p className="row-meta">
-                      {r.cookTime && <span className="with-icon"><ClockIcon width={14} height={14} />{r.cookTime}</span>}
-                      {r.category && <span>{r.category}</span>}
-                      {r.tag && <span>{r.tag}</span>}
-                    </p>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+        {[...LETTERS, "#"].filter((l) => groups[l]).map((l) => (
+          <section key={l} id={l} className="letter-group">
+            <h2 className="letter">{l}</h2>
+            <ul className="rows">
+              {groups[l].map((r) => (
+                <li key={r._id}>
+                  <Link href={`/recipes/${r._id}`} className="row">
+                    <Thumb recipe={r} />
+                    <div className="row-body">
+                      <h3 className="headline-md">{r.title}</h3>
+                      <p className="row-meta">
+                        {r.cookTime && <span className="with-icon"><ClockIcon width={14} height={14} />{r.cookTime}</span>}
+                        {r.category && <span>{r.category}</span>}
+                        {r.tag && <span>{r.tag}</span>}
+                      </p>
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        </div>
+      </div>
     </div>
   );
 }

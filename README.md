@@ -18,6 +18,20 @@ npm run dev                  # http://localhost:3000
 
 Needs Node 20.6+ (the seed script uses `--env-file`).
 
+## Deploying to Vercel
+
+The GitHub Actions workflow deploys pushes to the `1.0` branch to production and
+pull requests targeting `1.0` as previews. Add these repository secrets in
+**Settings → Secrets and variables → Actions**:
+
+- `VERCEL_TOKEN`
+- `VERCEL_ORG_ID`
+- `VERCEL_PROJECT_ID`
+
+Get the IDs from the linked Vercel project (or its `.vercel/project.json` after
+running `vercel link`). Configure the app's required environment variables, such
+as `MONGODB_URI`, in the Vercel project settings for both Preview and Production.
+
 ## Importing the rest of your recipes
 
 Put them in a JSON array using this shape and run `npm run seed -- path/to/file.json`
@@ -50,3 +64,21 @@ npm run migrate-images -- --dir ./img   # or read from a local folder of photos
 ```
 
 Re-running is safe; recipes already migrated are skipped, and the original files are never touched.
+
+## Importing from PostgreSQL
+
+1. Set `DATABASE_URL` (and `MONGODB_URI`) in `.env.local`, then `npm install`.
+2. `npm run import-postgres -- --inspect` lists your tables and columns.
+3. `npm run import-postgres -- --dry-run` shows how the first row maps. If a field is empty,
+   adjust `COLUMNS` in `scripts/lib/map-row.mjs` (or set `PG_QUERY`).
+4. `npm run import-postgres` imports. Recipes are matched by title, so re-running updates them.
+5. `npm run migrate-images` then copies the photos into MongoDB.
+
+## Importing from a CSV file
+
+```bash
+npm run import-csv -- recipes.csv --dry-run   # check the column mapping first
+npm run import-csv -- recipes.csv             # import (upserts by title)
+```
+
+Use `--delimiter ";"` or `--delimiter tab` for other separators. Then run `npm run migrate-images`.

@@ -156,3 +156,18 @@ img { display: block; max-width: 100%; }
 .uploader input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; padding: 0; border: 0; }
 .link-btn { justify-self: start; background: none; border: 0; padding: 0; font: 500 .75rem/1.2 var(--sans); letter-spacing: .05em; color: var(--secondary); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .link-btn:hover { color: var(--error); }
+
+/* A–Z index: sits on the right of the list on wider screens */
+@media (min-width: 48rem) {
+  .with-index { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 2rem; align-items: start; }
+  .with-index .list { grid-column: 1; grid-row: 1; }
+  .with-index .az { grid-column: 2; grid-row: 1; position: sticky; top: 6rem; flex-direction: column; flex-wrap: nowrap; gap: 0; margin: 2.5rem 0 0; max-height: calc(100vh - 8rem); overflow-y: auto; }
+  .with-index .az a, .with-index .az span { height: 1.4rem; }
+}
+
+/* A–Z index on phones: a slim strip pinned to the right edge, between the top bar and bottom nav */
+@media (max-width: 47.99rem) {
+  .has-index { padding-right: 2.5rem; }
+  .with-index .az { position: fixed; right: 0; top: 4.5rem; bottom: 4.5rem; z-index: 30; width: 2rem; flex-direction: column; flex-wrap: nowrap; gap: 0; margin: 0; padding: .25rem 0; background: rgba(250, 249, 247, .9); border-left: 1px solid var(--hairline); }
+  .with-index .az a, .with-index .az span { flex: 1 1 0; min-height: 0; width: 100%; height: auto; font-size: .6875rem; border-radius: 0; }
+}
