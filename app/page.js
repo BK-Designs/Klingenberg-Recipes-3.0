@@ -14,8 +14,8 @@ function Thumb({ recipe }) {
 }
 
 export default async function Home({ searchParams }) {
-  const { q = "", category = "" } = await searchParams;
-  const [recipes, categories] = await Promise.all([listRecipes({ q, category }), listCategories()]);
+  const { q = "", category = "", made = "" } = await searchParams;
+  const [recipes, categories] = await Promise.all([listRecipes({ q, category, made }), listCategories()]);
 
   const groups = {};
   for (const r of recipes) {
@@ -23,13 +23,16 @@ export default async function Home({ searchParams }) {
     (groups[/[A-Z]/.test(first) ? first : "#"] ??= []).push(r);
   }
 
-  const chipHref = (c) => {
+  const href = ({ category: c = category, made: m = made } = {}) => {
     const p = new URLSearchParams();
     if (q) p.set("q", q);
     if (c) p.set("category", c);
-    const s = p.toString();
-    return s ? `/?${s}` : "/";
+    if (m) p.set("made", m);
+    const str = p.toString();
+    return str ? `/?${str}` : "/";
   };
+  const MADE_FILTERS = [["", "Any"], ["0", "Never made"], ["1+", "Made before"], ["3+", "Made 3+ times"]];
+  const filtering = q || category || made;
 
   return (
     <div className="page has-index">
@@ -43,14 +46,21 @@ export default async function Home({ searchParams }) {
 
       <form id="search" className="search" method="get" role="search">
         <SearchIcon />
-        <input type="search" name="q" defaultValue={q} placeholder="Search recipes, tags, or ingredients" aria-label="Search recipes" />
+        <input type="search" name="q" defaultValue={q} placeholder="Search recipes, or try made:0 or made:>2" aria-label="Search recipes" />
         {category && <input type="hidden" name="category" value={category} />}
+        {made && <input type="hidden" name="made" value={made} />}
       </form>
 
       <div className="chips" aria-label="Categories">
-        <Link href={chipHref("")} className={`chip ${category ? "" : "on"}`}>All</Link>
+        <Link href={href({ category: "" })} className={`chip ${category ? "" : "on"}`}>All</Link>
         {categories.map((c) => (
-          <Link key={c} href={chipHref(c)} className={`chip ${category === c ? "on" : ""}`}>{c}</Link>
+          <Link key={c} href={href({ category: c })} className={`chip ${category === c ? "on" : ""}`}>{c}</Link>
+        ))}
+      </div>
+
+      <div className="chips" aria-label="Times made">
+        {MADE_FILTERS.map(([value, label]) => (
+          <Link key={value} href={href({ made: value })} className={`chip ${made === value ? "on" : ""}`}>{label}</Link>
         ))}
       </div>
 
@@ -64,8 +74,8 @@ export default async function Home({ searchParams }) {
         <div className="list">
         {recipes.length === 0 && (
           <p className="empty">
-            {q || category
-              ? "No recipes match. Try a different word or clear the category."
+            {filtering
+              ? "No recipes match. Try a different word or clear a filter."
               : "No recipes yet. Add your first recipe, or run npm run seed."}
           </p>
         )}
@@ -84,6 +94,7 @@ export default async function Home({ searchParams }) {
                         {r.cookTime && <span className="with-icon"><ClockIcon width={14} height={14} />{r.cookTime}</span>}
                         {r.category && <span>{r.category}</span>}
                         {r.tag && <span>{r.tag}</span>}
+                        {r.madeCount > 0 && <span>Made {r.madeCount}×</span>}
                       </p>
                     </div>
                   </Link>

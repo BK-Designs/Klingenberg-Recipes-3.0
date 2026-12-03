@@ -18,20 +18,6 @@ npm run dev                  # http://localhost:3000
 
 Needs Node 20.6+ (the seed script uses `--env-file`).
 
-## Deploying to Vercel
-
-The GitHub Actions workflow deploys pushes to the `1.0` branch to production and
-pull requests targeting `1.0` as previews. Add these repository secrets in
-**Settings → Secrets and variables → Actions**:
-
-- `VERCEL_TOKEN`
-- `VERCEL_ORG_ID`
-- `VERCEL_PROJECT_ID`
-
-Get the IDs from the linked Vercel project (or its `.vercel/project.json` after
-running `vercel link`). Configure the app's required environment variables, such
-as `MONGODB_URI`, in the Vercel project settings for both Preview and Production.
-
 ## Importing the rest of your recipes
 
 Put them in a JSON array using this shape and run `npm run seed -- path/to/file.json`

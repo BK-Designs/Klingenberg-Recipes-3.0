@@ -15,7 +15,8 @@ const dryRun = args.includes("--dry-run");
 const di = args.indexOf("--delimiter");
 let delimiter = di >= 0 ? args[di + 1] : ",";
 if (delimiter === "tab") delimiter = "\t";
-const file = args.find((a, i) => !a.startsWith("--") && (di < 0 || i !== di + 1));if (!file) {
+const file = args.find((a, i) => !a.startsWith("--") && (di < 0 || i !== di + 1));
+if (!file) {
   console.error('Usage: npm run import-csv -- path/to/recipes.csv [--dry-run] [--delimiter ";"]');
   process.exit(1);
 }

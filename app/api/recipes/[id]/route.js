@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { removeImage } from "@/lib/images";
-import { cleanRecipe, deleteRecipe, getRecipe, isAuthorized, isValidId, updateRecipe } from "@/lib/recipes";
+import { cleanRecipe, deleteRecipe, getRecipe, isAuthorized, isValidId, setMadeCount, updateRecipe } from "@/lib/recipes";
 
 const notFound = () => NextResponse.json({ error: "Recipe not found." }, { status: 404 });
 const denied = () => NextResponse.json({ error: "Wrong or missing password." }, { status: 401 });
@@ -31,4 +31,14 @@ export async function DELETE(req, { params }) {
   if (!(await deleteRecipe(id))) return notFound();
   if (before?.image) await removeImage(before.image);
   return NextResponse.json({ ok: true });
+}
+
+// Lightweight update for the "Made X times" counter. It does not need the edit password.
+export async function PATCH(req, { params }) {
+  const { id } = await params;
+  if (!isValidId(id)) return notFound();
+  const n = Number((await req.json()).madeCount);
+  if (!Number.isInteger(n) || n < 0 || n > 9999)
+    return NextResponse.json({ error: "Made count must be a whole number from 0 to 9999." }, { status: 400 });
+  return (await setMadeCount(id, n)) ? NextResponse.json({ _id: id, madeCount: n }) : notFound();
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CameraIcon } from "./Icons";
 
@@ -46,6 +46,23 @@ export default function RecipeForm({ recipe }) {
   }, [file]);
 
   const shown = preview || savedPreview(image);
+  const ingredientsRef = useRef(null);
+  const directionsRef = useRef(null);
+
+  // Inserts a "# " section-heading line at the cursor and puts the caret after it
+  function addHeading(ref) {
+    const el = ref.current;
+    if (!el) return;
+    const pos = el.selectionStart ?? el.value.length;
+    const before = el.value.slice(0, pos);
+    const after = el.value.slice(pos);
+    const lead = before === "" || before.endsWith("\n") ? "" : "\n";
+    const trail = after === "" || after.startsWith("\n") ? "" : "\n";
+    el.value = `${before}${lead}# ${trail}${after}`;
+    const caret = before.length + lead.length + 2;
+    el.focus();
+    el.setSelectionRange(caret, caret);
+  }
 
   const call = (url, method, body) =>
     fetch(url, {
@@ -103,7 +120,7 @@ export default function RecipeForm({ recipe }) {
   return (
     <form className="editor" onSubmit={onSubmit}>
       <aside className="tip">
-        <p>Start a line with # to add a sub-heading inside a list, like “# Sauce”.</p>
+        <p>Use “Add section heading” to split ingredients or steps into parts, like Sauce or Topping. A section heading is a line that starts with #.</p>
       </aside>
 
       <label className="field">
@@ -131,14 +148,20 @@ export default function RecipeForm({ recipe }) {
         <label className="field"><span className="label">Yields</span><input name="servings" defaultValue={v("servings")} placeholder="4 servings" /></label>
       </div>
 
-      <label className="field">
-        <span className="label">Ingredients</span>
-        <textarea name="ingredients" rows={10} defaultValue={(recipe?.ingredients ?? []).join("\n")} placeholder="One ingredient per line" />
-      </label>
-      <label className="field">
-        <span className="label">Preparation</span>
-        <textarea name="directions" rows={10} defaultValue={(recipe?.directions ?? []).join("\n")} placeholder="One step per line" />
-      </label>
+      <div className="field">
+        <div className="field-head">
+          <label htmlFor="ingredients" className="label">Ingredients</label>
+          <button type="button" className="link-btn" onClick={() => addHeading(ingredientsRef)}>+ Add section heading</button>
+        </div>
+        <textarea id="ingredients" ref={ingredientsRef} name="ingredients" rows={10} defaultValue={(recipe?.ingredients ?? []).join("\n")} placeholder="One ingredient per line" />
+      </div>
+      <div className="field">
+        <div className="field-head">
+          <label htmlFor="directions" className="label">Preparation</label>
+          <button type="button" className="link-btn" onClick={() => addHeading(directionsRef)}>+ Add section heading</button>
+        </div>
+        <textarea id="directions" ref={directionsRef} name="directions" rows={10} defaultValue={(recipe?.directions ?? []).join("\n")} placeholder="One step per line" />
+      </div>
 
       <label className="field"><span className="label">Source link</span><input name="sourceUrl" type="url" defaultValue={v("sourceUrl")} /></label>
 

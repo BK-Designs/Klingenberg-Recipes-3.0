@@ -3,22 +3,21 @@
 
 // ---- Column mapping: first matching column name (case-insensitive) wins. Edit to fit your schema.
 export const COLUMNS = {
-  legacyId: ["RecipeID", "id"],
   title: ["title", "name", "recipe_name", "recipe"],
   category: ["category", "categories", "course", "type"],
   tag: ["tag", "tags", "subcategory"],
   cookTime: ["cook_time", "cooktime", "time", "total_time", "duration"],
-servings: ["servings", "servingssize", "serves", "yield", "yields", "serving_size"],
+  servings: ["servings", "serves", "yield", "yields", "serving_size"],
   ingredients: ["ingredients", "ingredient_list"],
   directions: ["directions", "instructions", "steps", "method", "preparation"],
   sourceUrl: ["source_url", "sourceurl", "source", "url", "link"],
-  image: ["image", "image_file", "image_filename", "image_url", "photo", "picture", "filename","pic"]
+  image: ["image", "image_file", "image_filename", "image_url", "photo", "picture", "filename"],
 };
 
 export const pick = (row, names) => {
   const keys = Object.keys(row);
   for (const n of names) {
-    const k = keys.find((key) => key.toLowerCase() === n.toLowerCase());
+    const k = keys.find((key) => key.toLowerCase() === n);
     if (k !== undefined && row[k] != null && row[k] !== "" && row[k] !== "\\N") return row[k];
   }
   return undefined;
@@ -62,6 +61,7 @@ export function toRecipe(row) {
     directions: toLines(get("directions")),
     sourceUrl: toText(get("sourceUrl")),
     image: toText(get("image")),
-    legacyId: get("legacyId") ?? null,
+    legacyId: row.id ?? null,
   };
 }
+
