@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="grape" cx="35%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#c59be0"/>
+      <stop offset="0.5" stop-color="#8450a8"/>
+      <stop offset="1" stop-color="#52296f"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#1a1c1b"/>
+  <g fill="#faf9f7">
+    <polygon points="10,10 18,10 18,54 10,54"/>
+    <polygon points="33.2,10 43.2,10 18,43.06 18,29.94"/>
+    <polygon points="21.12,33 35.4,54 45.4,54 25.68,25"/>
+  </g>
+  <path d="M47.8 14 C46.5 8.5 51.5 5.5 57 6.5 C58 11.5 53 15 47.8 14 Z" fill="#6fa35a" stroke="#3f6b34" stroke-width="1" stroke-linejoin="round"/>
+  <circle cx="40" cy="18" r="3.9" fill="url(#grape)" stroke="#3a1f55" stroke-width="1"/>
+  <ellipse cx="38.6" cy="16.4" rx="1.3" ry="0.8" transform="rotate(-35 38.6 16.4)" fill="#fff" opacity=".55"/>
+  <circle cx="47.8" cy="18" r="3.9" fill="url(#grape)" stroke="#3a1f55" stroke-width="1"/>
+  <ellipse cx="46.4" cy="16.4" rx="1.3" ry="0.8" transform="rotate(-35 46.4 16.4)" fill="#fff" opacity=".55"/>
+  <circle cx="55.6" cy="18" r="3.9" fill="url(#grape)" stroke="#3a1f55" stroke-width="1"/>
+  <ellipse cx="54.2" cy="16.4" rx="1.3" ry="0.8" transform="rotate(-35 54.2 16.4)" fill="#fff" opacity=".55"/>
+  <circle cx="43.9" cy="25.4" r="3.9" fill="url(#grape)" stroke="#3a1f55" stroke-width="1"/>
+  <ellipse cx="42.5" cy="23.799999999999997" rx="1.3" ry="0.8" transform="rotate(-35 42.5 23.799999999999997)" fill="#fff" opacity=".55"/>
+  <circle cx="51.7" cy="25.4" r="3.9" fill="url(#grape)" stroke="#3a1f55" stroke-width="1"/>
+  <ellipse cx="50.300000000000004" cy="23.799999999999997" rx="1.3" ry="0.8" transform="rotate(-35 50.300000000000004 23.799999999999997)" fill="#fff" opacity=".55"/>
+  <circle cx="47.8" cy="32.8" r="3.9" fill="url(#grape)" stroke="#3a1f55" stroke-width="1"/>
+  <ellipse cx="46.4" cy="31.199999999999996" rx="1.3" ry="0.8" transform="rotate(-35 46.4 31.199999999999996)" fill="#fff" opacity=".55"/>
+</svg>
