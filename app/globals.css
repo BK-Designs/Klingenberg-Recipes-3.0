@@ -12,6 +12,7 @@
   --outline: #747878;
   --hairline: #c4c7c7;
   --accent: #8b8376;
+  --placeholder: #a8adab;
   --error: #ba1a1a;
   --serif: var(--font-serif), "EB Garamond", Georgia, serif;
   --sans: var(--font-sans), "DM Sans", system-ui, sans-serif;
@@ -139,7 +140,7 @@ img { display: block; max-width: 100%; }
 .field input, .field textarea { font: 400 1rem/1.5 var(--sans); color: var(--ink-soft); background: transparent; border: 1px solid var(--hairline); border-radius: 0; padding: .9rem 1rem; width: 100%; transition: border-color .2s; }
 .field textarea { resize: vertical; }
 .field input:focus, .field textarea:focus { border-color: var(--ink); outline: none; }
-.field input::placeholder, .field textarea::placeholder { color: var(--outline); }
+.field input::placeholder, .field textarea::placeholder { color: var(--placeholder); opacity: 1; }
 .field .title-input { font: 400 1.5rem/1.3 var(--serif); border-width: 0 0 1px; padding: .9rem 0; }
 .grid-2 { display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .actions { display: flex; flex-wrap: wrap; gap: 1rem; padding-top: 1rem; }
@@ -186,3 +187,5 @@ img { display: block; max-width: 100%; }
 .notes textarea:focus, .notes input:focus { border-color: var(--ink); outline: none; }
 .notes-fields { display: grid; gap: 1rem; }
 .btn.small { padding: .65rem 1.25rem; }
+
+.notes textarea::placeholder, .notes input::placeholder { color: var(--placeholder); opacity: 1; }
