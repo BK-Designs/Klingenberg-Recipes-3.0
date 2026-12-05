@@ -3,7 +3,11 @@
 import { useState } from "react";
 import { fractions } from "@/lib/fractions";
 
-// Free-form notes under the instructions. Click "Edit notes", type, save.
+// One note per line; each line shows as a bullet. A leading "-", "*" or "•" is optional.
+const toBullets = (text) =>
+  text.split("\n").map((l) => l.replace(/^\s*[-*•]\s+/, "").trim()).filter(Boolean);
+
+// Notes under the instructions. Click "Edit notes", type, save.
 export default function Notes({ id, initial }) {
   const [saved, setSaved] = useState(initial);
   const [draft, setDraft] = useState(initial);
@@ -61,7 +65,7 @@ export default function Notes({ id, initial }) {
           <textarea
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
-            placeholder="Substitutions, timing tweaks, who loved it…"
+            placeholder="One note per line: substitutions, timing tweaks, who loved it…"
             aria-label="Notes"
             autoFocus
           />
@@ -75,7 +79,9 @@ export default function Notes({ id, initial }) {
           </div>
         </div>
       ) : saved ? (
-        <p className="notes-body">{fractions(saved)}</p>
+        <ul className="notes-list">
+          {toBullets(saved).map((line, i) => <li key={i}>{fractions(line)}</li>)}
+        </ul>
       ) : (
         <p className="muted">No notes yet.</p>
       )}

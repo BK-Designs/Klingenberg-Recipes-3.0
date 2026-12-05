@@ -181,7 +181,9 @@ img { display: block; max-width: 100%; }
 .notes { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--hairline); }
 .notes-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
 .notes-head h2 { margin: 0; }
-.notes-body { margin: 0; white-space: pre-wrap; font-size: 1.125rem; line-height: 1.6; max-width: 38rem; }
+.notes .notes-list { list-style: none; margin: 0; padding: 0; max-width: 38rem; font-size: 1.125rem; line-height: 1.6; }
+.notes .notes-list li { position: relative; margin-bottom: .5rem; padding-left: 1.4rem; }
+.notes .notes-list li::before { content: ""; position: absolute; left: .15rem; top: .58em; width: .45em; height: .45em; border-radius: 50%; background: var(--ink); }
 .notes textarea, .notes input { font: 400 1rem/1.5 var(--sans); color: var(--ink-soft); background: var(--surface-low); border: 1px solid var(--hairline); border-radius: 0; padding: .9rem 1rem; width: 100%; }
 .notes textarea { resize: vertical; min-height: 8rem; }
 .notes textarea:focus, .notes input:focus { border-color: var(--ink); outline: none; }
