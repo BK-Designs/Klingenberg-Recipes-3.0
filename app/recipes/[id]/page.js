@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BackIcon } from "@/components/Icons";
-import MadeCounter from "@/components/MadeCounter";
+import Notes from "@/components/Notes";
 import { fractions } from "@/lib/fractions";
 import { getRecipe, imageUrl } from "@/lib/recipes";
 
@@ -71,12 +71,13 @@ export default async function RecipePage({ params }) {
         <Link href="/" className="back"><BackIcon width={16} height={16} /> All recipes</Link>
         <h1 className="display">{r.title}</h1>
 
-        <dl className="facts">
-          {facts.map(([k, v]) => (
-            <div key={k}><dt>{k}</dt><dd>{fractions(v)}</dd></div>
-          ))}
-          <div><dt>Made</dt><dd><MadeCounter id={r._id} initial={r.madeCount ?? 0} /></dd></div>
-        </dl>
+        {facts.length > 0 && (
+          <dl className="facts">
+            {facts.map(([k, v]) => (
+              <div key={k}><dt>{k}</dt><dd>{fractions(v)}</dd></div>
+            ))}
+          </dl>
+        )}
 
         <div className="columns">
           <section className="block">
@@ -87,6 +88,7 @@ export default async function RecipePage({ params }) {
           <section className="block">
             <h2 className="headline-md">Preparation</h2>
             <Steps items={r.directions} />
+            <Notes id={r._id} initial={r.notes ?? ""} />
           </section>
         </div>
 

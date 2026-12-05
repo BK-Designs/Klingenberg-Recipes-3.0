@@ -17,9 +17,14 @@ export default function RootLayout({ children }) {
       <body>
         <header className="topbar">
           <div className="topbar-inner">
-            <Link href="/" className="brand">Klingenberg Recipes</Link>
-            <nav className="topnav" aria-label="Main">
+            <nav className="topnav start" aria-label="Main">
               <Link href="/">Recipes</Link>
+            </nav>
+            <Link href="/" className="brand">
+              <img className="brand-mark" src="/logo.svg" alt="" width="40" height="40" />
+              <span>Klingenberg Recipes</span>
+            </Link>
+            <nav className="topnav end" aria-label="Add">
               <Link href="/recipes/new">Add recipe</Link>
             </nav>
           </div>

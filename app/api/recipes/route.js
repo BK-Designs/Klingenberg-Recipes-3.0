@@ -3,7 +3,7 @@ import { cleanRecipe, createRecipe, isAuthorized, listRecipes } from "@/lib/reci
 
 export async function GET(req) {
   const p = new URL(req.url).searchParams;
-  const recipes = await listRecipes({ q: p.get("q") ?? "", category: p.get("category") ?? "", made: p.get("made") ?? "" });
+  const recipes = await listRecipes({ q: p.get("q") ?? "", category: p.get("category") ?? "" });
   return NextResponse.json(recipes);
 }
 
