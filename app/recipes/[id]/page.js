@@ -66,7 +66,12 @@ export default async function RecipePage({ params }) {
 
   return (
     <article>
-      {img && <img className="hero" src={img} alt={r.title} />}
+      {img && (
+        <div className="hero">
+          <img className="fit-bg" src={img} alt="" aria-hidden="true" />
+          <img className="fit-main" src={img} alt={r.title} />
+        </div>
+      )}
       <div className="page wide">
         <Link href="/" className="back"><BackIcon width={16} height={16} /> All recipes</Link>
         <h1 className="display">{r.title}</h1>

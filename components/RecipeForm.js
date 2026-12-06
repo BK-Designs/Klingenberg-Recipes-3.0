@@ -36,6 +36,8 @@ export default function RecipeForm({ recipe, categories = [] }) {
   const [busy, setBusy] = useState(false);
   const [image, setImage] = useState(recipe?.image ?? "");
   const [category, setCategory] = useState(recipe?.category ?? "");
+  const [position, setPosition] = useState(recipe?.imagePosition ?? 50);
+  const [ratio, setRatio] = useState(null); // width / height of the photo being shown
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState("");
 
@@ -77,6 +79,7 @@ export default function RecipeForm({ recipe, categories = [] }) {
     if (!f) return;
     if (!f.type.startsWith("image/")) return setError("Choose an image file.");
     setError("");
+    setPosition(50);
     setFile(f);
   }
 
@@ -91,6 +94,7 @@ export default function RecipeForm({ recipe, categories = [] }) {
     setError("");
     const data = Object.fromEntries(new FormData(e.currentTarget));
     data.image = image;
+    data.imagePosition = position;
     // Reuse an existing category's spelling ("desserts" -> "Desserts") so we don't create near-duplicates
     const typed = category.trim();
     data.category = categories.find((c) => c.toLowerCase() === typed.toLowerCase()) ?? typed;
@@ -135,7 +139,15 @@ export default function RecipeForm({ recipe, categories = [] }) {
       <div className="field">
         <span className="label">Photo</span>
         <label className={`uploader ${shown ? "has-image" : ""}`}>
-          {shown && <img src={shown} alt="Selected recipe photo" />}
+          {shown && (
+            <img
+              className="uploader-img"
+              src={shown}
+              alt="Selected recipe photo"
+              style={{ objectPosition: `${position}% ${position}%` }}
+              onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
+            />
+          )}
           <span className="uploader-cta">
             <CameraIcon width={28} height={28} />
             <span className="label">{shown ? "Change photo" : "Add a photo"}</span>
@@ -143,6 +155,28 @@ export default function RecipeForm({ recipe, categories = [] }) {
           <input type="file" accept="image/*" onChange={pickFile} />
         </label>
         {shown && <button type="button" className="link-btn" onClick={removePhoto}>Remove photo</button>}
+
+        {shown && ratio && Math.abs(ratio - 16 / 9) > 0.04 && (
+          <div className="position">
+            <div className="position-head">
+              <span className="label">Photo position</span>
+              <button type="button" className="link-btn" onClick={() => setPosition(50)}>Center</button>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="100"
+              value={position}
+              onChange={(e) => setPosition(Number(e.target.value))}
+              aria-label={ratio < 16 / 9 ? "Move the visible part of the photo up or down" : "Move the visible part of the photo left or right"}
+            />
+            <div className="position-ends">
+              <span>{ratio < 16 / 9 ? "Top" : "Left"}</span>
+              <span>{ratio < 16 / 9 ? "Bottom" : "Right"}</span>
+            </div>
+            <p className="hint">The preview above is what the recipe banner shows. Drag to choose which part of the photo is visible.</p>
+          </div>
+        )}
       </div>
 
       <div className="field">

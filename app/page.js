@@ -7,7 +7,7 @@ const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 function Thumb({ recipe }) {
   const src = imageUrl(recipe.image);
   return src ? (
-    <img className="thumb" src={src} alt="" loading="lazy" />
+    <img className="thumb" src={src} alt="" loading="lazy" style={{ objectPosition: `${recipe.imagePosition ?? 50}% ${recipe.imagePosition ?? 50}%` }} />
   ) : (
     <div className="thumb placeholder" aria-hidden="true">{recipe.title[0]}</div>
   );
