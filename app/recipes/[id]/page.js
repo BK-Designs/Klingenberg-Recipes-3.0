@@ -68,8 +68,7 @@ export default async function RecipePage({ params }) {
     <article>
       {img && (
         <div className="hero">
-          <img className="fit-bg" src={img} alt="" aria-hidden="true" />
-          <img className="fit-main" src={img} alt={r.title} />
+          <img src={img} alt={r.title} style={{ objectPosition: `${r.imagePosition ?? 50}% ${r.imagePosition ?? 50}%` }} />
         </div>
       )}
       <div className="page wide">
