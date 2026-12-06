@@ -191,3 +191,8 @@ img { display: block; max-width: 100%; }
 .btn.small { padding: .65rem 1.25rem; }
 
 .notes textarea::placeholder, .notes input::placeholder { color: var(--placeholder); opacity: 1; }
+
+/* Category picker in the recipe form */
+button.chip { background: transparent; cursor: pointer; }
+.chips.compact { margin: .25rem 0 0; gap: .4rem; }
+.chips.compact .chip { padding: .35rem .8rem; }

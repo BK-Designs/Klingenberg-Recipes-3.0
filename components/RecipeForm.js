@@ -28,13 +28,14 @@ function savedPreview(image) {
   return (process.env.NEXT_PUBLIC_IMAGE_BASE || "") + image;
 }
 
-export default function RecipeForm({ recipe }) {
+export default function RecipeForm({ recipe, categories = [] }) {
   const router = useRouter();
   const editing = Boolean(recipe?._id);
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [image, setImage] = useState(recipe?.image ?? "");
+  const [category, setCategory] = useState(recipe?.category ?? "");
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState("");
 
@@ -90,6 +91,9 @@ export default function RecipeForm({ recipe }) {
     setError("");
     const data = Object.fromEntries(new FormData(e.currentTarget));
     data.image = image;
+    // Reuse an existing category's spelling ("desserts" -> "Desserts") so we don't create near-duplicates
+    const typed = category.trim();
+    data.category = categories.find((c) => c.toLowerCase() === typed.toLowerCase()) ?? typed;
 
     if (file) {
       const body = new FormData();
@@ -141,8 +145,38 @@ export default function RecipeForm({ recipe }) {
         {shown && <button type="button" className="link-btn" onClick={removePhoto}>Remove photo</button>}
       </div>
 
+      <div className="field">
+        <label htmlFor="category" className="label">Category</label>
+        <input
+          id="category"
+          name="category"
+          list="category-options"
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          placeholder="Pick one below or type a new category"
+          autoComplete="off"
+        />
+        <datalist id="category-options">
+          {categories.map((c) => <option key={c} value={c} />)}
+        </datalist>
+        {categories.length > 0 && (
+          <div className="chips compact" role="group" aria-label="Existing categories">
+            {categories.map((c) => (
+              <button
+                key={c}
+                type="button"
+                className={`chip ${c.toLowerCase() === category.trim().toLowerCase() ? "on" : ""}`}
+                aria-pressed={c.toLowerCase() === category.trim().toLowerCase()}
+                onClick={() => setCategory(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
       <div className="grid-2">
-        <label className="field"><span className="label">Category</span><input name="category" defaultValue={v("category")} placeholder="Desserts" /></label>
         <label className="field"><span className="label">Tag</span><input name="tag" defaultValue={v("tag")} placeholder="Cookie" /></label>
         <label className="field"><span className="label">Cook time</span><input name="cookTime" defaultValue={v("cookTime")} placeholder="30 minutes" /></label>
         <label className="field"><span className="label">Yields</span><input name="servings" defaultValue={v("servings")} placeholder="4 servings" /></label>
