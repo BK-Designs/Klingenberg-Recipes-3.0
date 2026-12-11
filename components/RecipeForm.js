@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CameraIcon } from "./Icons";
+import SearchableSelect from "./SearchableSelect";
 
 // Shrink big phone photos in the browser (max 1600px, JPEG) before uploading
 async function shrink(file) {
@@ -180,34 +181,51 @@ export default function RecipeForm({ recipe, categories = [] }) {
       </div>
 
       <div className="field">
-        <label htmlFor="category" className="label">Category</label>
-        <input
-          id="category"
-          name="category"
-          list="category-options"
-          value={category}
-          onChange={(e) => setCategory(e.target.value)}
-          placeholder="Pick one below or type a new category"
-          autoComplete="off"
-        />
-        <datalist id="category-options">
-          {categories.map((c) => <option key={c} value={c} />)}
-        </datalist>
-        {categories.length > 0 && (
-          <div className="chips compact" role="group" aria-label="Existing categories">
-            {categories.map((c) => (
-              <button
-                key={c}
-                type="button"
-                className={`chip ${c.toLowerCase() === category.trim().toLowerCase() ? "on" : ""}`}
-                aria-pressed={c.toLowerCase() === category.trim().toLowerCase()}
-                onClick={() => setCategory(c)}
-              >
-                {c}
-              </button>
-            ))}
-          </div>
-        )}
+        <span className="label" id="category-label">Category</span>
+
+        <div className="only-mobile">
+          <SearchableSelect
+            label="Category"
+            options={categories}
+            value={category}
+            onChange={setCategory}
+            allowCustom
+            allOption="No category"
+            placeholder="Choose or add a category"
+            searchPlaceholder="Search or type a new category"
+          />
+        </div>
+
+        <div className="form-category only-desktop">
+          <input
+            id="category"
+            name="category"
+            aria-labelledby="category-label"
+            list="category-options"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            placeholder="Pick one below or type a new category"
+            autoComplete="off"
+          />
+          <datalist id="category-options">
+            {categories.map((c) => <option key={c} value={c} />)}
+          </datalist>
+          {categories.length > 0 && (
+            <div className="chips compact" role="group" aria-label="Existing categories">
+              {categories.map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  className={`chip ${c.toLowerCase() === category.trim().toLowerCase() ? "on" : ""}`}
+                  aria-pressed={c.toLowerCase() === category.trim().toLowerCase()}
+                  onClick={() => setCategory(c)}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       <div className="grid-2">

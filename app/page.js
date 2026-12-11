@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CategoryFilter from "@/components/CategoryFilter";
 import { ClockIcon, SearchIcon } from "@/components/Icons";
 import { imageUrl, listCategories, listRecipes } from "@/lib/recipes";
 
@@ -48,7 +49,11 @@ export default async function Home({ searchParams }) {
         {category && <input type="hidden" name="category" value={category} />}
       </form>
 
-      <div className="chips" aria-label="Categories">
+      <div className="only-mobile category-select">
+        <CategoryFilter categories={categories} category={category} q={q} />
+      </div>
+
+      <div className="chips only-desktop" aria-label="Categories">
         <Link href={href("")} className={`chip ${category ? "" : "on"}`}>All</Link>
         {categories.map((c) => (
           <Link key={c} href={href(c)} className={`chip ${category === c ? "on" : ""}`}>{c}</Link>

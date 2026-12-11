@@ -207,3 +207,26 @@ button.chip { background: transparent; cursor: pointer; }
 .position input[type="range"] { width: 100%; accent-color: var(--ink); }
 .position-ends { display: flex; justify-content: space-between; color: var(--secondary); font: 500 .75rem/1.2 var(--sans); letter-spacing: .05em; }
 .hint { margin: 0; font-size: .8125rem; color: var(--secondary); }
+
+/* Searchable pull-down (phones) */
+.category-select { margin-bottom: 1.25rem; }
+.form-category { display: grid; gap: .5rem; }
+.ss { position: relative; }
+.ss-trigger { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .9rem 1rem; background: var(--surface-low); border: 1px solid var(--hairline); border-radius: 0; font: 400 1rem/1.5 var(--sans); color: var(--ink-soft); text-align: left; cursor: pointer; }
+.ss-trigger[aria-expanded="true"] { border-color: var(--ink); }
+.ss-trigger svg { flex: none; }
+.ss-placeholder { color: var(--placeholder); }
+.ss-panel { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 40; background: var(--background); border: 1px solid var(--ink); }
+.ss-search { width: 100%; padding: .9rem 1rem; border: 0; border-bottom: 1px solid var(--hairline); border-radius: 0; background: transparent; font: 400 1rem/1.5 var(--sans); color: var(--ink-soft); -webkit-appearance: none; appearance: none; }
+.ss-search:focus { outline: none; }
+.ss-list { list-style: none; margin: 0; padding: 0; max-height: min(18rem, 50vh); overflow-y: auto; overscroll-behavior: contain; }
+.ss-option { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: .8rem 1rem; background: transparent; border: 0; border-bottom: 1px solid var(--surface-container); font: 400 1rem/1.4 var(--sans); color: var(--ink); text-align: left; cursor: pointer; }
+.ss-option:hover { background: var(--surface-low); }
+.ss-option[aria-selected="true"] { background: var(--surface-high); font-weight: 500; }
+.ss-option[aria-selected="true"]::after { content: "✓"; }
+.ss-add { font-weight: 500; }
+.ss-empty { padding: .8rem 1rem; color: var(--secondary); }
+
+/* Show one version or the other (breakpoint matches the tablet layout) */
+@media (max-width: 47.99rem) { .only-desktop { display: none; } }
+@media (min-width: 48rem) { .only-mobile { display: none; } }
