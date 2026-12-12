@@ -48,7 +48,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 30rem) { .brand { font-size: 1.4rem; gap: .55rem; } .brand-mark { width: 2rem; height: 2rem; } .topbar-inner { height: 4rem; padding: 0 1rem; } }
 .topnav { display: none; grid-row: 1; }
 .topnav.start { grid-column: 1; justify-self: start; }
-.topnav.end { grid-column: 3; justify-self: end; }
+.topbar-end { grid-column: 3; grid-row: 1; justify-self: end; display: flex; align-items: center; gap: 1rem; }
 .topnav a { font: 500 .75rem/1.2 var(--sans); letter-spacing: .05em; color: var(--secondary); text-decoration: none; }
 .topnav a:hover { color: var(--ink); }
 @media (min-width: 48rem) { .topnav { display: flex; } }
@@ -230,3 +230,8 @@ button.chip { background: transparent; cursor: pointer; }
 /* Show one version or the other (breakpoint matches the tablet layout) */
 @media (max-width: 47.99rem) { .only-desktop { display: none; } }
 @media (min-width: 48rem) { .only-mobile { display: none; } }
+
+/* Keep-screen-on toggle in the header */
+.wake { display: grid; place-items: center; padding: .6rem; margin-right: -.6rem; background: transparent; border: 0; border-radius: var(--r-lg); color: var(--ink); cursor: pointer; transition: background .2s; }
+.wake:hover { background: var(--surface-container); }
+.wake[aria-pressed="false"] { color: var(--secondary); }

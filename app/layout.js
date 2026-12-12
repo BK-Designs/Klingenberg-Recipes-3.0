@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EB_Garamond, DM_Sans } from "next/font/google";
 import BottomNav from "@/components/BottomNav";
+import WakeLock from "@/components/WakeLock";
 import "./globals.css";
 
 const serif = EB_Garamond({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--font-serif" });
@@ -24,9 +25,12 @@ export default function RootLayout({ children }) {
               <img className="brand-mark" src="/logo.svg" alt="" width="40" height="40" />
               <span>Klingenberg Recipes</span>
             </Link>
-            <nav className="topnav end" aria-label="Add">
-              <Link href="/recipes/new">Add recipe</Link>
-            </nav>
+            <div className="topbar-end">
+              <nav className="topnav" aria-label="Add">
+                <Link href="/recipes/new">Add recipe</Link>
+              </nav>
+              <WakeLock />
+            </div>
           </div>
         </header>
         <main>{children}</main>
